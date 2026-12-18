@@ -1,0 +1,82 @@
+<div class="bar">
+  <div class="container inner">
+    <a class="brand" href="#top" (click)="navigate($event, 'top')" aria-label="{{ profile.name }}, back to top">
+      <span class="mark" aria-hidden="true">NB</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ profile.name }}</span>
+        <span class="brand-role">{{ profile.title }}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <ul role="list" class="nav-list">
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              class="nav-link"
+              [href]="'#' + link.id"
+              [class.is-active]="site.activeSection() === link.id"
+              [attr.aria-current]="site.activeSection() === link.id ? 'location' : null"
+              (click)="navigate($event, link.id)"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn--ghost btn--sm resume-btn" [href]="profile.resumePath" [attr.download]="profile.resumeFileName">
+        <app-icon name="download" />
+        Resume
+      </a>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        (click)="toggleMenu()"
+      >
+        <span class="visually-hidden">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="mobile-menu" class="mobile-menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+  <nav class="container" aria-label="Mobile">
+    <ul role="list" class="mobile-list">
+      @for (link of links; track link.id; let i = $index) {
+        <li [style.--i]="i">
+          <a
+            class="mobile-link"
+            [href]="'#' + link.id"
+            [class.is-active]="site.activeSection() === link.id"
+            [attr.aria-current]="site.activeSection() === link.id ? 'location' : null"
+            (click)="navigate($event, link.id)"
+          >
+            <span class="mobile-index">0{{ i + 1 }}</span>{{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="mobile-footer">
+      <a class="btn btn--primary" [href]="profile.resumePath" [attr.download]="profile.resumeFileName">
+        <app-icon name="download" /> Download Resume
+      </a>
+      <div class="mobile-social">
+        <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+          <app-icon name="linkedin" />
+        </a>
+        @if (site.githubUrl()) {
+          <a [href]="site.githubUrl()" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+            <app-icon name="github" />
+          </a>
+        }
+        <a [href]="'mailto:' + profile.email" aria-label="Send an email"><app-icon name="mail" /></a>
+      </div>
+    </div>
+  </nav>
+</div>

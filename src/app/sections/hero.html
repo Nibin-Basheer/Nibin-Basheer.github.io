@@ -1,0 +1,85 @@
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="container grid">
+    <div class="copy">
+      <p class="status">
+        <span class="dot" aria-hidden="true"></span>
+        {{ profile.title }} · {{ profile.location }}
+      </p>
+
+      <h1 id="hero-title">
+        <span class="name">{{ profile.name }}</span>
+        <span class="role">Building enterprise web apps with <em>Angular</em> and <em>.NET</em>.</span>
+      </h1>
+
+      <p class="intro">{{ profile.intro }}</p>
+
+      <div class="cta">
+        <a class="btn btn--primary" [href]="profile.resumePath" [attr.download]="profile.resumeFileName">
+          <app-icon name="download" />
+          Download Resume
+        </a>
+        <a class="btn btn--ghost" href="#contact" (click)="goToContact($event)">
+          Contact Me
+          <app-icon name="arrow-right" />
+        </a>
+      </div>
+
+      <ul class="social" role="list" aria-label="Profiles">
+        <li>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+            <app-icon name="linkedin" />
+            LinkedIn
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+        @if (site.githubUrl()) {
+          <li>
+            <a [href]="site.githubUrl()" target="_blank" rel="noopener noreferrer">
+              <app-icon name="github" />
+              GitHub
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </li>
+        }
+        <li>
+          <a [href]="'mailto:' + profile.email">
+            <app-icon name="mail" />
+            {{ profile.email }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Profile rendered as a TypeScript object: a nod to the day-to-day stack -->
+    <figure class="editor" aria-label="Summary of skills shown as a TypeScript code snippet">
+      <div class="editor-bar" aria-hidden="true">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="file">developer.ts</span>
+        <span class="lang">TS</span>
+      </div>
+      <pre class="code"><code><span class="ln">1</span><span class="k">export const</span> <span class="v">developer</span> = &#123;
+<span class="ln">2</span>  name: <span class="s">'{{ profile.name }}'</span>,
+<span class="ln">3</span>  role: <span class="s">'{{ profile.title }}'</span>,
+<span class="ln">4</span>  frontend: [<span class="s">'Angular'</span>, <span class="s">'TypeScript'</span>],
+<span class="ln">5</span>  ui: [<span class="s">'DevExtreme'</span>, <span class="s">'Angular Material'</span>],
+<span class="ln">6</span>  backend: [<span class="s">'ASP.NET Core'</span>, <span class="s">'C#'</span>],
+<span class="ln">7</span>  data: [<span class="s">'SQL Server'</span>, <span class="s">'T-SQL'</span>],
+<span class="ln">8</span>  domains: [<span class="s">'Healthcare'</span>, <span class="s">'Finance'</span>],
+<span class="ln">9</span>&#125; <span class="k">satisfies</span> <span class="t">Engineer</span>;<span class="caret" aria-hidden="true"></span></code></pre>
+
+      <dl class="stats">
+        @for (h of highlights; track h.label) {
+          <div class="stat">
+            <dt class="visually-hidden">{{ h.label }}</dt>
+            <dd>
+              <span class="stat-value">{{ h.value }}<small>{{ h.unit }}</small></span>
+              <span class="stat-label" aria-hidden="true">{{ h.label }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </figure>
+  </div>
+</section>

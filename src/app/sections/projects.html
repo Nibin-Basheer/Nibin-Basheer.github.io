@@ -1,0 +1,60 @@
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <app-section-heading
+      index="04"
+      eyebrow="Key projects"
+      title="Enterprise products in regulated domains."
+      headingId="projects-title"
+      lead="Production applications for healthcare and finance clients. Because the work is confidential, the visuals show architecture and the shape of the product, not client data."
+    />
+
+    <div class="list">
+      @for (project of projects; track project.id; let i = $index) {
+        <article class="project" [class.is-reversed]="i % 2 === 1" [attr.aria-labelledby]="'project-' + project.id" appReveal>
+          <div class="visual">
+            <app-project-visual [id]="project.id" />
+          </div>
+
+          <div class="body">
+            <header>
+              <p class="kicker">
+                <span class="domain">{{ project.domain }}</span>
+                <span class="count">Project 0{{ i + 1 }}</span>
+              </p>
+              <h3 [id]="'project-' + project.id">{{ project.name }}</h3>
+              <p class="summary">{{ project.summary }}</p>
+            </header>
+
+            <div class="cols">
+              <section aria-label="Key features">
+                <h4>Key features</h4>
+                <ul role="list" class="ticks">
+                  @for (f of project.features; track f) {
+                    <li><app-icon name="check" />{{ f }}</li>
+                  }
+                </ul>
+              </section>
+              <section aria-label="My role">
+                <h4>My role</h4>
+                <ul role="list" class="dashes">
+                  @for (r of project.role; track r) {
+                    <li>{{ r }}</li>
+                  }
+                </ul>
+              </section>
+            </div>
+
+            <footer>
+              <ul class="chip-list" role="list" aria-label="Technologies used">
+                @for (t of project.tech; track t) {
+                  <li class="chip">{{ t }}</li>
+                }
+              </ul>
+              <p class="note"><app-icon name="lock" />{{ project.note }}</p>
+            </footer>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
